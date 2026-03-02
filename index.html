@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anguslimo | El viaje es el destino</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <style>
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        body {
+            background-color: #FFFFF0;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: #D4AF37;
+            color: #1A1A1A;
+        }
+        
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+        }
+        
+        /* CURVA DE ACELERACIÓN PREMIUM */
+        .magnetic-btn { 
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, box-shadow;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .magnetic-btn:hover { 
+            transform: scale(1.03) translateY(-2px); 
+            box-shadow: 0 15px 35px -10px rgba(212, 175, 55, 0.3);
+        }
+
+        .card-inner {
+            will-change: transform, filter, opacity;
+            transform-origin: top center;
+        }
+
+        .feature-card {
+            opacity: 0;
+            transform: translateY(2rem);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    <div class="noise-overlay"></div>
+
+    <div class="fixed top-0 left-0 w-full flex justify-center z-50 pt-6 px-4 transition-all duration-500" id="navbar-container">
+        <nav id="navbar" class="flex items-center justify-between px-8 py-4 rounded-[3rem] border border-transparent text-[#FFFFF0] max-w-6xl w-full transition-all duration-500">
+            <div class="font-serif text-2xl font-bold tracking-wider">ANGUSLIMO</div>
+            <div class="hidden md:flex gap-8 font-mono text-sm uppercase tracking-widest">
+                <a href="#servicios" class="hover:text-[#D4AF37] transition-colors duration-300">Servicios</a>
+                <a href="#flota" class="hover:text-[#D4AF37] transition-colors duration-300">La Flota</a>
+                <a href="#contacto" class="hover:text-[#D4AF37] transition-colors duration-300">Contacto</a>
+            </div>
+            <button class="magnetic-btn bg-[#D4AF37] text-[#1A1A1A] px-6 py-3 rounded-[2rem] font-semibold text-sm">
+                Reservar mi limo 
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </nav>
+    </div>
+
+    <section class="relative h-[100dvh] w-full flex flex-col justify-end p-8 md:p-16 lg:p-24 overflow-hidden rounded-b-[3rem] shadow-2xl">
+        <div class="absolute inset-0 z-0 bg-[#1A1A1A]">
+            <div class="absolute inset-0 bg-gradient-to-tr from-[#0a0a0a] via-[#1a1a1a] to-[#2a2a2a] opacity-90"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#D4AF37]/20 via-transparent to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl text-[#FFFFF0]">
+            <h1 class="flex flex-col gap-2">
+                <span class="font-sans font-bold text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter opacity-90">
+                    El viaje es el
+                </span>
+                <span class="font-serif italic text-7xl md:text-8xl lg:text-9xl text-[#D4AF37] leading-none pr-4">
+                    Destino
+                </span>
+            </h1>
+            <p class="mt-8 font-mono text-sm md:text-base max-w-md opacity-80 leading-relaxed">
+                Transporte premium, tours a viñedos y traslados ejecutivos en el Área de la Bahía. SFO, OAK, SJ.
+            </p>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-32 px-8 md:px-16 lg:px-24 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="relative h-64 w-full perspective-1000">
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="feature-card absolute w-full max-w-sm bg-white p-8 rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.06)] border border-gray-100 flex items-center gap-6">
+                    <div class="p-4 bg-[#FFFFF0] rounded-full text-[#D4AF37]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold">Traslados SFO/OAK</h3>
+                </div>
+                <div class="feature-card absolute w-full max-w-sm bg-white p-8 rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.06)] border border-gray-100 flex items-center gap-6">
+                    <div class="p-4 bg-[#FFFFF0] rounded-full text-[#D4AF37]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold">Tours de Viñedos</h3>
+                </div>
+                <div class="feature-card absolute w-full max-w-sm bg-white p-8 rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.06)] border border-gray-100 flex items-center gap-6">
+                    <div class="p-4 bg-[#FFFFF0] rounded-full text-[#D4AF37]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold">Quinceañeras VIP</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-6">
+            <h2 class="font-sans text-xs uppercase tracking-widest text-gray-400 font-semibold">Inteligencia Logística</h2>
+            <div class="font-mono text-[#1A1A1A] text-lg lg:text-xl h-8 flex items-center">
+                <span class="text-[#D4AF37] mr-2">_</span> 
+                <span id="typewriter-text"></span>
+                <span class="animate-pulse ml-1">|</span>
+            </div>
+            <p class="font-sans text-lg leading-relaxed text-gray-600 max-w-md mt-4">
+                Cada minuto cuenta. Monitoreamos vuelos en tiempo real, optimizamos rutas y preparamos cada detalle antes de que abras la puerta de tu casa.
+            </p>
+        </div>
+    </section>
+
+    <section id="manifesto" class="relative py-40 px-8 flex items-center justify-center overflow-hidden bg-[#1A1A1A] text-[#FFFFF0] rounded-[3rem] mx-4 md:mx-8">
+        <div class="manifesto-bg absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#333] via-[#1A1A1A] to-[#1A1A1A] scale-150"></div>
+        <div class="relative z-10 max-w-5xl text-center">
+            <h2 class="font-serif text-4xl md:text-6xl lg:text-7xl leading-tight">
+                Lo normal es preguntar: <br/>
+                <span class="italic text-gray-400 text-3xl md:text-5xl">¿a qué hora llegas?</span>
+                <br/><br/>
+                Nosotros preguntamos: <br/>
+                <span class="text-[#D4AF37] italic">¿cómo quieres disfrutar el viaje?</span>
+            </h2>
+        </div>
+    </section>
+
+    <section id="flota" class="relative w-full bg-[#FFFFF0] mt-24">
+        
+        <div class="stacked-card-section h-screen w-full flex items-center justify-center p-4 md:p-12 sticky top-0">
+            <div class="card-inner w-full h-full max-h-[80vh] max-w-6xl bg-gray-100 text-[#1A1A1A] rounded-[3rem] p-12 md:p-24 flex flex-col justify-between shadow-2xl border border-gray-200">
+                <div class="font-mono text-sm uppercase tracking-widest opacity-60">01 // SFO / OAK / SJ</div>
+                <div>
+                    <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6">Ejecutivo</h2>
+                    <p class="font-sans text-xl md:text-2xl max-w-xl opacity-80 leading-relaxed">Puntualidad milimétrica. Privacidad absoluta para preparar tu próxima reunión mientras nosotros navegamos el tráfico.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stacked-card-section h-screen w-full flex items-center justify-center p-4 md:p-12 sticky top-0">
+            <div class="card-inner w-full h-full max-h-[80vh] max-w-6xl bg-gray-200 text-[#1A1A1A] rounded-[3rem] p-12 md:p-24 flex flex-col justify-between shadow-2xl border border-gray-300">
+                <div class="font-mono text-sm uppercase tracking-widest opacity-60">02 // Napa & Sonoma</div>
+                <div>
+                    <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6">Viñedos</h2>
+                    <p class="font-sans text-xl md:text-2xl max-w-xl opacity-80 leading-relaxed">Diseñamos la ruta perfecta. Degusta sin preocupaciones, nosotros somos tu conductor designado de lujo.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stacked-card-section h-screen w-full flex items-center justify-center p-4 md:p-12 sticky top-0">
+            <div class="card-inner w-full h-full max-h-[80vh] max-w-6xl bg-[#1A1A1A] text-[#FFFFF0] rounded-[3rem] p-12 md:p-24 flex flex-col justify-between shadow-2xl border border-gray-800">
+                <div class="font-mono text-sm uppercase tracking-widest opacity-60">03 // Quinceañeras & Bodas</div>
+                <div>
+                    <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6">Celebración</h2>
+                    <p class="font-sans text-xl md:text-2xl max-w-xl opacity-80 leading-relaxed">El vestido, la corona, el momento. Vehículos prístinos para asegurar que la entrada sea tan espectacular como el evento.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="py-32 px-8 bg-[#FFFFF0] relative z-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-5xl md:text-6xl text-[#1A1A1A] mb-4">Servicios a la medida</h2>
+                <p class="font-mono text-gray-500 uppercase tracking-widest">Transparencia y Exclusividad</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <div class="p-10 rounded-[2rem] border border-gray-200 bg-white">
+                    <h3 class="font-serif text-3xl mb-2">Traslados</h3>
+                    <p class="font-mono text-sm text-gray-500 mb-8">Aeropuertos y corporativo</p>
+                    <ul class="space-y-4 font-sans text-gray-600 mb-12">
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> Monitoreo de vuelo</li>
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> Meet & Greet</li>
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> Wi-Fi a bordo</li>
+                    </ul>
+                    <button class="magnetic-btn w-full py-4 rounded-xl border border-[#1A1A1A] font-semibold hover:bg-[#1A1A1A] hover:text-white transition-all">Consultar</button>
+                </div>
+
+                <div class="p-12 rounded-[2rem] bg-[#1A1A1A] text-white shadow-2xl transform md:-translate-y-4">
+                    <div class="text-[#D4AF37] font-mono text-xs uppercase tracking-widest mb-4">Experiencia Premium</div>
+                    <h3 class="font-serif text-4xl mb-2">Viñedos</h3>
+                    <p class="font-mono text-sm text-gray-400 mb-8">Tours personalizados</p>
+                    <ul class="space-y-4 font-sans text-gray-300 mb-12">
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Itinerario a medida</li>
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Champaña de cortesía</li>
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Chofer bilingüe</li>
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Tiempo de espera ilimitado</li>
+                    </ul>
+                    <button class="magnetic-btn w-full py-4 rounded-xl bg-[#D4AF37] text-[#1A1A1A] font-bold text-lg">Reservar Tour</button>
+                </div>
+
+                <div class="p-10 rounded-[2rem] border border-gray-200 bg-white">
+                    <h3 class="font-serif text-3xl mb-2">Eventos</h3>
+                    <p class="font-mono text-sm text-gray-500 mb-8">Quinceañeras y Bodas</p>
+                    <ul class="space-y-4 font-sans text-gray-600 mb-12">
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> Decoración interior</li>
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> Alfombra roja opcional</li>
+                        <li class="flex items-center gap-3"><svg class="text-[#D4AF37]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> Sesión de fotos con vehículo</li>
+                    </ul>
+                    <button class="magnetic-btn w-full py-4 rounded-xl border border-[#1A1A1A] font-semibold hover:bg-[#1A1A1A] hover:text-white transition-all">Cotizar Fecha</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="bg-[#1A1A1A] text-[#FFFFF0] py-16 px-8 rounded-t-[3rem]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <div class="font-serif text-3xl font-bold tracking-wider mb-2">ANGUSLIMO</div>
+                <p class="font-mono text-sm text-gray-400">Licencia TCP & Seguros Completos.</p>
+            </div>
+            <div class="flex gap-8 font-mono text-sm text-gray-400">
+                <a href="#" class="hover:text-[#D4AF37] transition-colors">Instagram</a>
+                <a href="#" class="hover:text-[#D4AF37] transition-colors">Términos</a>
+                <a href="#" class="hover:text-[#D4AF37] transition-colors">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Efecto Typewriter (Máquina de escribir)
+            const textElement = document.getElementById('typewriter-text');
+            const phrases = [
+                "Calculando ruta a SFO...",
+                "Preparando tour de viñedos...",
+                "Ajustando detalles VIP..."
+            ];
+            let currentPhraseIndex = 0;
+            let currentCharIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentPhrase = phrases[currentPhraseIndex];
+                
+                if (isDeleting) {
+                    textElement.textContent = currentPhrase.substring(0, currentCharIndex - 1);
+                    currentCharIndex--;
+                } else {
+                    textElement.textContent = currentPhrase.substring(0, currentCharIndex + 1);
+                    currentCharIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 50 : 100;
+
+                if (!isDeleting && currentCharIndex === currentPhrase.length) {
+                    typeSpeed = 2000; 
+                    isDeleting = true;
+                } else if (isDeleting && currentCharIndex === 0) {
+                    isDeleting = false;
+                    currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
+                    typeSpeed = 500;
+                }
+                setTimeout(type, typeSpeed);
+            }
+            setTimeout(type, 500);
+
+            // 2. Animación de la Barra de Navegación (Navbar)
+            const nav = document.getElementById('navbar');
+            ScrollTrigger.create({
+                start: 'top -50',
+                end: 99999,
+                onUpdate: (self) => {
+                    if (self.isActive) {
+                        gsap.to(nav, {
+                            backgroundColor: 'rgba(255, 255, 240, 0.85)',
+                            backdropFilter: 'blur(16px)',
+                            color: '#000000',
+                            borderColor: 'rgba(0,0,0,0.08)',
+                            width: '90%',
+                            duration: 0.6,
+                            ease: 'power3.out'
+                        });
+                    } else {
+                        gsap.to(nav, {
+                            backgroundColor: 'transparent',
+                            backdropFilter: 'blur(0px)',
+                            color: '#FFFFF0',
+                            borderColor: 'rgba(255,255,240,0.2)',
+                            width: '100%',
+                            duration: 0.6,
+                            ease: 'power3.out'
+                        });
+                    }
+                }
+            });
+
+            // 3. Tarjetas Alternantes (Features)
+            const featureCards = gsap.utils.toArray('.feature-card');
+            const tl = gsap.timeline({ repeat: -1 });
+            
+            featureCards.forEach((card, index) => {
+                tl.to(card, { opacity: 1, y: 0, zIndex: 10, duration: 1, ease: 'power4.out' })
+                  .to({}, { duration: 2.5 }) 
+                  .to(card, { opacity: 0, y: -15, zIndex: 0, duration: 0.8, ease: 'power3.inOut' }, "+=0");
+            });
+
+            // 4. Parallax del Manifiesto
+            gsap.to('.manifesto-bg', {
+                yPercent: 20,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#manifesto',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+
+            // 5. Archivo (Tarjetas Apiladas)
+            const cards = gsap.utils.toArray('.stacked-card-section');
+            cards.forEach((card, i) => {
+                if (i === cards.length - 1) return; // Saltamos la última tarjeta
+                
+                const innerCard = card.querySelector('.card-inner');
+
+                ScrollTrigger.create({
+                    trigger: card,
+                    start: 'top top',
+                    endTrigger: cards[i + 1],
+                    end: 'top top',
+                    pin: true,
+                    pinSpacing: false,
+                    animation: gsap.to(innerCard, {
+                        scale: 0.93,
+                        filter: 'blur(12px)',
+                        opacity: 0.4,
+                        ease: 'none',
+                        force3D: true
+                    }),
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                });
+            });
+        });
+    </script>
+</body>
+</html>
